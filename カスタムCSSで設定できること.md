@@ -1,0 +1,44 @@
+本ツールでは同梱のhtmlをOBS上で表示することを想定していますが、
+主要なパーツのデザインをカスタムCSSから変更することができます。
+ブラウザソースをダブルクリックしてプロパティ画面を表示し、カスタムCSSの部分に設定したいパラメータを書き込むことで設定できます。
+![image](https://github.com/user-attachments/assets/11875260-4973-4641-98e7-209ffa61e7b8)
+
+変更可能な設定は以下の通り。
+```css
+.background{
+    /* 背景画像を設定する場合は以下から */
+    background-image: url("htmlフォルダ内に置いたファイル名やインターネット上のURL");
+}
+:root{
+    /* 鍵盤やスクラッチなどで使う共通の枠線 */
+    --border-common: #ccc solid 4px;
+    /* 鍵盤ごとリリース速度表示のon/off (0:off, 1:on)*/
+    --disp-release-each-key:1;
+    /* 鍵盤ごとリリース速度表示の色 */
+    --color-release-eachkey: #aaa;
+    /* 鍵盤ごとリリース速度表示の色 */
+    --color-release-total: #dff;
+    /* 密度表示の色 */
+    --color-density: #dff;
+    /* ノーツ数表示の色 */
+    --color-notes: #fee;
+    /* 鍵盤を押していないときの背景色 */
+    --bg-keys-off: rgba(0,0,0, 0.98);
+    /* スクラッチを回していないときの背景色 */
+    --bg-scratch-off: rgba(0,0,0, 0.98);
+    /* 皿外側領域の色0 */
+    --bg-outer-scratch0: rgba(112,112,112, 0.98);
+    /* 皿外側領域の色1 */
+    --bg-outer-scratch1: rgba(160,160,160, 0.98);
+    /* 鍵盤を押した時のエフェクトで使う内側の色 */
+    --bg-on-inner: rgba(255,255,255, 0.98);
+    /* 鍵盤を押した時のエフェクトで使うメインの色 */
+    --bg-on-main: rgba(170, 221, 255, 0.98);
+    /* 鍵盤を押した時のエフェクトで使うサブの色(SDVXのFXとか右つまみとかで使用) */
+    --bg-on-sub: rgba(255,34,120,0.98);
+    /* 1なら左皿をLR2モードにする */
+    --scratch-left-lr2-mode: 0;
+    /* 1なら右皿をLR2モードにする */
+    --scratch-right-lr2-mode: 0;
+}
+```
