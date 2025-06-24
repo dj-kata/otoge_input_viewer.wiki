@@ -42,3 +42,46 @@
     --scratch-right-lr2-mode: 0;
 }
 ```
+
+# ユースケース
+## 背景画像を設定する
+以下のように背景画像を設定することができます。  
+<img src="https://github.com/user-attachments/assets/90ca18f6-c383-4c9c-98ec-b0709ff94226" width=500px>  
+
+以下の手順で設定できます。
+1. ```html```フォルダ内に背景画像を置く。(ここでは、ファイル名を```bg.png```とします。)
+2. ディスプレイ表示用のブラウザソースをダブルクリックし、カスタムCSSに以下を追加してOKをクリック。
+
+```css
+.background{
+    background-image: url("./bg.png");
+}
+```
+ちなみに、背景画像を少し暗くしたい場合は以下にするとできます。
+rgba(0,0,0,0.65)の4つ目が不透明度で、この値が大きいほど暗くなります。適宜調整してください。
+```css
+.background{
+    background-image: linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),url(bg.png);
+}
+```
+![image](https://github.com/user-attachments/assets/96d26157-6f8f-4046-9c75-170737ac9876)
+
+## 鍵盤ごとのリリース時間表示を消す
+以下だけで可能です。
+```css
+:root{
+    --disp-release-each-key:0;
+}
+```
+
+## PHOENIX WANの皿をLR2モードで使う
+PHOENIX WANのLR2モード(E1+E2+5鍵で切り替え)にも対応しています。
+以下のカスタムCSSを設定してください。
+```css
+:root{
+    /* 1なら左皿(1P側)をLR2モードにする */
+    --scratch-left-lr2-mode: 1;
+    /* 1なら右皿(2P側)をLR2モードにする */
+    --scratch-right-lr2-mode: 1;
+}
+```
