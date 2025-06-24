@@ -3,6 +3,8 @@
 ブラウザソースをダブルクリックしてプロパティ画面を表示し、カスタムCSSの部分に設定したいパラメータを書き込むことで設定できます。
 ![image](https://github.com/user-attachments/assets/11875260-4973-4641-98e7-209ffa61e7b8)
 
+:contents:
+
 変更可能な設定は以下の通り。
 ```css
 .background{
