@@ -7,6 +7,7 @@
 ```css
 .background{
     /* 背景画像を設定する場合は以下から */
+    background-color: rgba(0,0,0,0.8); /* デフォルトでは背景を少し暗くしている。完全に透明にしたいなら0.8→0.0にするとよい */
     background-image: url("htmlフォルダ内に置いたファイル名やインターネット上のURL");
 }
 :root{
@@ -73,15 +74,22 @@
 ```
 
 # ユースケース
+カスタマイズ項目が多すぎるので、よく使いそうなケースのみ記載します。
+余白を調整する際には、以下のどちらかで行ってください。(READMEにはデフォルト設定時の推奨サイズを記載していますが、カスタマイズすると変わる場合がある)
+- ブラウザソースの幅・高さによる調整(ちょうどよくなる数字を探して設定)
+- Alt+マウスクリックによるトリミング
+
 ## デフォルト設定
+<img width="627" height="328" alt="image" src="https://github.com/user-attachments/assets/7f39929e-7d47-43a2-b30d-bc040ddca74e" />
 ```css
 body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }
 ```
-<img width="627" height="328" alt="image" src="https://github.com/user-attachments/assets/7f39929e-7d47-43a2-b30d-bc040ddca74e" />
 
 ## リリース表示周りをカスタマイズした設定
 <img width="609" height="343" alt="image" src="https://github.com/user-attachments/assets/06e6cfb3-ca5e-4d68-a389-d8ab0f6b62fd" />
-
+鍵盤ごとリリース表示に対する色付け(枠線・数値)、鍵盤ごとリリース表示の整数部分のみ化をしています。
+枠線(outline)についてはデフォルトで太さ0としており、1以上の値を設定することで有効化されます。8pxがおすすめ。
+リリース表示の色付けについては小・中・大の3領域で分けていますが、各境界の値も変更できます。(デフォルト:65.0、80.0)
 ```css
 body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }
 .background{ /* 背景画像 */
@@ -102,7 +110,12 @@ body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }
     /* 鍵盤を押した時のエフェクトで使うサブの色(SDVXのFXとか右つまみとかで使用) */
     --bg-on-sub: rgba(255,34,120,0.55);
 
-    /* 鍵盤ごとリリースを色で表示するための設定 */
+    /* ***鍵盤ごとの個別リリース関連設定*** */
+    /* リリース値小～中の境界値 */
+    --threshold-release-low: 65.0;
+    /* リリース値中～大の境界値 */
+    --threshold-release-high: 80.0;
+
     --outline-release-width: 8px;
     --color-release-eachkey-low: #2a7;
     --color-release-eachkey-mid: #aa7;
@@ -111,6 +124,61 @@ body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }
     --release-eachkey-int: 1;
 }
 
+```
+
+## リリースの色付けをしつつスリムなレイアウトにする
+<img width="301" height="180" alt="image" src="https://github.com/user-attachments/assets/c318d0d5-e8f9-4aff-8930-d3a2d691707e" />
+
+上の設定に加えて、下記を変更したレイアウトです。
+- ノーツ数を大きくする
+- 鍵盤を少し小さくする
+- 統計情報のフォントを変更する
+
+このレイアウトの場合、幅600，高さ370で余白がちょうどよくなります。
+
+```css
+body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }
+.background{
+    background-image: linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),url(naoki.jpg); 
+}
+table.info{
+    padding-top: 40px;
+}
+.btn{
+    width: 50px;
+    height: 85px;
+}
+:root {
+    --color-notes: #aff;
+    --font-size-notes: 45px;
+    --scratch-right-lr2-mode:0;
+    /* 鍵盤やスクラッチなどで使う共通の枠線 */
+    --border-common: #cfc solid 5px;
+    /* 鍵盤ごとリリース速度表示のon/off */
+    --disp-release-each-key:1;
+    /* 鍵盤を押していないときの背景色 */
+    --bg-off: rgba(0,0,0, 0.35);
+    /* 鍵盤を押した時のエフェクトで使う内側の色 */
+    --bg-on-inner: rgba(255,255,255, 0.55);
+    /* 鍵盤を押した時のエフェクトで使うメインの色 */
+    --bg-on-main: rgba(170, 221, 255, 0.95);
+    /* 鍵盤を押した時のエフェクトで使うサブの色(SDVXのFXとか右つまみとかで使用) */
+    --bg-on-sub: rgba(255,34,120,0.55);
+    --outline-release-width: 8px;
+    --color-release-eachkey-low: #2a7;
+    --color-release-eachkey-mid: #aa7;
+    --color-release-eachkey-high: #a22;
+    --release-eachkey-int: 1;
+}
+release{
+    font-family: "DSEG14 classic Regular";
+}
+notes{
+    font-family: "DSEG14 classic Regular";
+}
+density{
+    font-family: "DSEG14 classic Regular";
+}
 ```
 
 ## 背景画像を設定する
