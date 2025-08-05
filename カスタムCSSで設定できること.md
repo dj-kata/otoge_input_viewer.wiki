@@ -73,6 +73,46 @@
 ```
 
 # ユースケース
+## デフォルト設定
+```css
+body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }
+```
+<img width="627" height="328" alt="image" src="https://github.com/user-attachments/assets/7f39929e-7d47-43a2-b30d-bc040ddca74e" />
+
+## リリース表示周りをカスタマイズした設定
+<img width="609" height="343" alt="image" src="https://github.com/user-attachments/assets/06e6cfb3-ca5e-4d68-a389-d8ab0f6b62fd" />
+
+```css
+body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }
+.background{ /* 背景画像 */
+    background-image: linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),url(naoki.jpg); 
+}
+:root {
+    --scratch-right-lr2-mode:0;
+    /* 鍵盤やスクラッチなどで使う共通の枠線 */
+    --border-common: #cff solid 5px;
+    /* 鍵盤ごとリリース速度表示のon/off */
+    --disp-release-each-key:1;
+    /* 鍵盤を押していないときの背景色 */
+    --bg-off: rgba(0,0,0, 0.35);
+    /* 鍵盤を押した時のエフェクトで使う内側の色 */
+    --bg-on-inner: rgba(255,255,255, 0.55);
+    /* 鍵盤を押した時のエフェクトで使うメインの色 */
+    --bg-on-main: rgba(170, 221, 255, 0.95);
+    /* 鍵盤を押した時のエフェクトで使うサブの色(SDVXのFXとか右つまみとかで使用) */
+    --bg-on-sub: rgba(255,34,120,0.55);
+
+    /* 鍵盤ごとリリースを色で表示するための設定 */
+    --outline-release-width: 8px;
+    --color-release-eachkey-low: #2a7;
+    --color-release-eachkey-mid: #aa7;
+    --color-release-eachkey-high: #a22;
+    /* 鍵盤ごとのリリース値を整数部のみにする */
+    --release-eachkey-int: 1;
+}
+
+```
+
 ## 背景画像を設定する
 以下のように背景画像を設定することができます。  
 <img src="https://github.com/user-attachments/assets/90ca18f6-c383-4c9c-98ec-b0709ff94226" width=500px>  
